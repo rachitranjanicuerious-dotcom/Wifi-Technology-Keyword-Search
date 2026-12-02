@@ -138,6 +138,32 @@ def identify_generation_from_folder(file_path, repository_path):
 # 4. TECHNICAL FEATURE EXTRACTION
 # ---------------------------------------------------------------------
 
+def load_feature_names(feature_file_path):
+    feature_df = pd.read_excel(feature_file_path)
+
+    column_name = "Category (Level 3)"
+
+    if column_name not in feature_df.columns:
+        raise ValueError(
+            f"Column '{column_name}' not found in Feature_Names.xlsx"
+        )
+
+    feature_names = (
+        feature_df[column_name]
+        .dropna()
+        .astype(str)
+        .str.strip()
+    )
+
+    # Remove empty values and duplicate feature names
+    feature_names = feature_names[feature_names != ""]
+
+    feature_names = feature_names.drop_duplicates(
+        keep="first"
+    )
+
+    return feature_names.tolist()
+
 FEATURE_STOPWORDS = {
     "wifi", "wi fi", "wireless", "document", "draft", "meeting",
     "proposal", "contribution", "discussion", "figure", "table",
@@ -316,6 +342,22 @@ def build_insights_dataset(repository_path, metadata_df, extract_document_text):
     return pd.DataFrame(records) 
 
 
+def find_features_in_document(document_text, feature_names):
+    document_text = safe_text(document_text).casefold()
+    found_features = []
+
+    for feature in feature_names:
+        pattern = (
+            r"(?<!\w)"
+            + re.escape(feature.casefold())
+            + r"(?!\w)"
+        )
+
+        if re.search(pattern, document_text):
+            found_features.append(feature)
+
+    return found_features
+
 # ---------------------------------------------------------------------
 # 7. ANALYSIS
 # ---------------------------------------------------------------------
@@ -323,10 +365,14 @@ def build_insights_dataset(repository_path, metadata_df, extract_document_text):
 def analyze_insights(dataset):
     nlp = load_ner_model()
     feature_counts = {}
+    feature_file_path = Path(__file__).parent / "Feature_Names.xlsx"
+    feature_names = load_feature_names(feature_file_path)
+
     all_people = []
     all_organizations = []
     people_by_document = []
     organizations_by_document = []
+
 
     if nlp is None:
         raise RuntimeError(
@@ -342,7 +388,8 @@ def analyze_insights(dataset):
         text = safe_text(row.get("Document Text", ""))
         generation = row.get("Generation", "Generation Not Identified")
 
-        features = extract_technical_features(text, nlp)
+        features = find_features_in_document(text, feature_names)
+
         feature_counts.setdefault(generation, Counter()).update(features)
 
         # Contributor rankings are sourced specifically from the

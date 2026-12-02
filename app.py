@@ -18,6 +18,7 @@ from nltk.corpus import wordnet
 import base64 
 nltk.download("wordnet", quiet=True)
 nltk.download("averaged_perceptron_tagger_eng", quiet=True)
+from AI_insights import render_insights
 
 # =========================================================
 # 1. PAGE CONFIGURATION
@@ -30,6 +31,14 @@ st.set_page_config(
 )
 
 BASE_DIR = Path(__file__).resolve().parent
+
+METADATA_PATH = BASE_DIR / "File_Names.xlsx"
+
+if METADATA_PATH.exists():
+    file_name = pd.read_excel(METADATA_PATH)
+else:
+    file_name = pd.DataFrame()
+
 
 # =========================================================
 # 2. LOAD EXTERNAL CSS AND HTML
@@ -260,6 +269,7 @@ def extract_powerpoint(file_path):
 
     presentation = Presentation(file_path)
     extracted_text = []
+
     for slide in presentation.slides:
 
         for shape in slide.shapes:
@@ -1007,4 +1017,9 @@ st.html(
         Keyword-Based Retrieval
     </div>
     """
+)
+render_insights(
+    repository_path=repository_path,
+    metadata_df=file_name,
+    extract_document_text=extract_document_text
 )

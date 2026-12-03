@@ -1,11 +1,8 @@
 
-/* =========================================================
-   0. THEME VARIABLES
-   ========================================================= */
-
 :root {
     --primary-navy: #071426;
     --secondary-navy: #10213A;
+
     --primary-orange: #F4512A;
     --orange-hover: #DC421F;
 
@@ -16,43 +13,45 @@
     --secondary-text: #687586;
 
     --border-color: #E2E5E9;
+    --soft-orange: #FFF7F5;
+
+    --card-shadow: 0 2px 8px rgba(7,20,38,0.045);
+    --card-hover-shadow: 0 5px 16px rgba(7,20,38,0.08);
 }
 
 
 /* =========================================================
-   1. MAIN APPLICATION
+   2. MAIN APPLICATION
    ========================================================= */
 
 .stApp {
-    background-color: var(--background);
+    background: var(--background);
     color: var(--text-color);
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
 [data-testid="stHeader"] {
-    background-color: var(--background);
+    background: var(--background);
 }
 
 .block-container {
-    max-width: 1450px;
-    padding: 2.5rem 3rem 3rem !important;
+    max-width: 1500px;
+    padding: 2rem 3rem 3rem !important;
     box-sizing: border-box;
 }
 
 
 /* =========================================================
-   2. SIDEBAR
+   3. SIDEBAR
    ========================================================= */
 
 section[data-testid="stSidebar"] {
-    background-color: var(--primary-navy);
+    background: var(--primary-navy);
     border-right: 1px solid rgba(255,255,255,0.1);
 }
 
 section[data-testid="stSidebar"] > div {
-    padding-top: 2rem;
-    padding-left: 1.2rem;
-    padding-right: 1.2rem;
+    padding: 2rem 1.2rem;
 }
 
 section[data-testid="stSidebar"] h1,
@@ -64,56 +63,49 @@ section[data-testid="stSidebar"] label {
 }
 
 section[data-testid="stSidebar"] [data-testid="stTextInput"] input {
-    background-color: var(--secondary-navy) !important;
+    background: var(--secondary-navy) !important;
     color: var(--white) !important;
     border: 1px solid #34445A !important;
-    border-radius: 5px !important;
+    border-radius: 7px !important;
 }
 
 section[data-testid="stSidebar"] [data-testid="stAlert"] {
-    background-color: var(--secondary-navy);
+    background: var(--secondary-navy);
     border: 1px solid #34445A;
-    border-radius: 5px;
+    border-radius: 7px;
     color: var(--white);
 }
 
 
 /* =========================================================
-   3. SIDEBAR BRANDING
+   4. SIDEBAR BRANDING
    ========================================================= */
 
 .ic-sidebar-brand {
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding-bottom: 22px;
-    margin-bottom: 22px;
-
+    margin-bottom: 24px;
     border-bottom: 1px solid rgba(255,255,255,0.13);
 }
 
 .ic-brand-mark {
-    width: 42px;
-    height: 42px;
-
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background-color: var(--primary-orange);
+    background: var(--primary-orange);
     color: var(--white);
-
     font-size: 18px;
     font-weight: 800;
-
-    border-radius: 5px;
+    border-radius: 7px;
 }
 
 .ic-sidebar-brand-text strong {
     display: block;
     color: var(--white);
-
     font-size: 17px;
     font-weight: 800;
 }
@@ -121,16 +113,14 @@ section[data-testid="stSidebar"] [data-testid="stAlert"] {
 .ic-sidebar-brand-text small {
     display: block;
     color: #AAB6C5;
-
     font-size: 9px;
-    letter-spacing: 1.4px;
-
-    margin-top: 3px;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
 }
 
 
 /* =========================================================
-   4. MAIN HEADINGS
+   5. MAIN HEADINGS
    ========================================================= */
 
 h1, h2, h3, h4 {
@@ -140,158 +130,161 @@ h1, h2, h3, h4 {
 
 .ic-section-heading {
     color: var(--primary-navy);
-
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 750;
+    letter-spacing: -0.4px;
+    margin-top: 1.8rem;
+    margin-bottom: 0.6rem;
+}
 
-    letter-spacing: -0.3px;
-
-    margin-top: 1.5rem;
-    margin-bottom: 0.4rem;
+[data-testid="stCaptionContainer"] {
+    color: var(--secondary-text);
 }
 
 
 /* =========================================================
-   5. HEADER BRANDING
+   6. HEADER BRANDING
    ========================================================= */
+
+/* Keep brand on the left and product name on the right.
+   Vertically centre both within the header. */
 
 .ic-brand {
     width: 100%;
-    min-height: 105px;
-    padding: 20px 48px;
+    min-height: 100px;
+    padding: 18px 30px;
     margin: 0 0 24px;
 
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
 
+    gap: 20px;
     box-sizing: border-box;
-    background-color: var(--white);
+
+    background: var(--white);
     border: 1px solid var(--border-color);
-    border-radius: 7px;
+    border-radius: 9px;
+
+    box-shadow: var(--card-shadow);
 }
 
-/* Logo and brand information */
+/* iCuerious logo and brand information - LEFT */
 
 .ic-brand-left {
     display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
     align-items: center;
-    gap: 18px;
+    align-self: center;
+
+    gap: 17px;
+
+    width: auto;
+    min-width: 0;
     flex-shrink: 0;
 }
 
 .ic-brand-logo {
+    display: block;
     width: 54px;
     height: 54px;
     object-fit: contain;
-    display: block;
     flex-shrink: 0;
+    margin: 0;
 }
 
 .ic-brand-info {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 5px;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
 }
 
 .ic-brand-name {
-    margin: 0;
     color: var(--primary-navy);
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 800;
     line-height: 1.3;
 }
 
 .ic-brand-tag {
-    margin: 0;
     color: var(--secondary-text);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 650;
     letter-spacing: 2px;
-    line-height: 1.5;
 }
 
-/* Product name */
+/* Product name - RIGHT */
 
 .ic-product-name {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
     align-self: center;
-    margin-left: auto;
-    padding-left: 16px;
+
+    gap: 11px;
+
+    width: auto;
+    min-width: 0;
 
     color: var(--primary-navy);
     font-size: 16px;
-    font-weight: 700;
-    line-height: 1.5;
+    font-weight: 750;
 
-    border-left: 3px solid var(--primary-orange);
+    text-align: right;
     white-space: nowrap;
+
+    padding-left: 18px;
+    border-left: 3px solid var(--primary-orange);
 }
 
-/* Responsive header */
-
-@media (max-width: 768px) {
-    .ic-brand {
-        min-height: 105px;
-        height: auto;
-        padding: 18px 20px;
-        flex-wrap: wrap;
-        gap: 14px;
-    }
-
-    .ic-brand-left {
-        width: 100%;
-    }
-
-    .ic-product-name {
-        margin-left: 72px;
-        white-space: normal;
-    }
+.ic-product-indicator {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    background: var(--primary-orange);
+    border-radius: 50%;
 }
+
 
 /* =========================================================
-   6. HERO SECTION
+   7. HERO SECTION
    ========================================================= */
 
 .ic-hero {
     width: 100%;
     box-sizing: border-box;
 
-    background-color: var(--primary-navy);
+    background: var(--primary-navy);
 
     border-left: 5px solid var(--primary-orange);
-    border-radius: 5px;
+    border-radius: 7px;
 
-    padding: 30px 35px;
+    padding: 36px 40px;
+    margin-bottom: 38px;
 
-    margin-bottom: 30px;
-
-    position: relative;
-    overflow: visible;
+    box-shadow: 0 4px 12px rgba(7,20,38,0.08);
 }
 
 .ic-eyebrow {
     color: var(--primary-orange);
-
     font-size: 11px;
-    font-weight: 750;
-
-    letter-spacing: 1.6px;
-
-    margin-bottom: 18px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 17px;
 }
 
 .ic-hero h1 {
     color: var(--white) !important;
-
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 800;
-
     line-height: 1.3;
-
-    margin-top: 0;
-    margin-bottom: 12px;
+    margin: 0 0 13px;
 }
 
 .ic-hero h1 em {
@@ -301,37 +294,51 @@ h1, h2, h3, h4 {
 
 .ic-hero p {
     color: #C4CEDA;
-
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
+    max-width: 950px;
+    margin: 0;
+}
 
-    margin-top: 0;
-    margin-bottom: 0;
+.ic-hero-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 23px;
+
+    color: #AAB6C5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ic-hero-line {
+    width: 25px;
+    height: 2px;
+    background: var(--primary-orange);
 }
 
 
 /* =========================================================
-   7. TEXT INPUTS
+   8. SEARCH SECTION
    ========================================================= */
 
 .stTextInput input,
 .stTextArea textarea {
-    background-color: var(--white) !important;
-
+    background: var(--white) !important;
     color: var(--text-color) !important;
 
     border: 1px solid #D5DAE0 !important;
+    border-radius: 7px !important;
 
-    border-radius: 5px !important;
-
-    min-height: 42px;
+    min-height: 46px;
+    font-size: 14px;
 }
 
 .stTextInput input:focus,
 .stTextArea textarea:focus {
     border-color: var(--primary-orange) !important;
-
-    box-shadow: 0 0 0 1px var(--primary-orange) !important;
+    box-shadow: 0 0 0 2px rgba(244,81,42,0.12) !important;
 }
 
 .stTextInput label,
@@ -342,93 +349,80 @@ h1, h2, h3, h4 {
 
 
 /* =========================================================
-   8. PRIMARY BUTTONS
+   9. BUTTONS
    ========================================================= */
 
 .stButton button[kind="primary"],
 .stButton button[data-testid="stBaseButton-primary"] {
-    background-color: var(--primary-orange) !important;
-
+    background: var(--primary-orange) !important;
     color: var(--white) !important;
 
     border: 1px solid var(--primary-orange) !important;
+    border-radius: 7px !important;
 
-    border-radius: 5px !important;
-
-    min-height: 43px;
-
+    min-height: 45px;
     font-weight: 700 !important;
 
-    transition: 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .stButton button[kind="primary"]:hover,
 .stButton button[data-testid="stBaseButton-primary"]:hover {
-    background-color: var(--orange-hover) !important;
-
+    background: var(--orange-hover) !important;
     border-color: var(--orange-hover) !important;
+    box-shadow: 0 3px 9px rgba(244,81,42,0.2);
 }
 
-
-/* =========================================================
-   9. DOWNLOAD BUTTONS
-   ========================================================= */
-
 .stDownloadButton button {
-    background-color: var(--white) !important;
-
+    background: var(--white) !important;
     color: var(--primary-navy) !important;
 
-    border: 1px solid var(--primary-navy) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 7px !important;
 
-    border-radius: 5px !important;
-
-    min-height: 42px;
-
+    min-height: 43px;
     font-weight: 650 !important;
+    transition: all 0.2s ease;
 }
 
 .stDownloadButton button:hover {
-    background-color: #F0F3F6 !important;
-
+    background: var(--soft-orange) !important;
     color: var(--primary-orange) !important;
-
     border-color: var(--primary-orange) !important;
 }
 
 
 /* =========================================================
-   10. SEARCH SUMMARY METRIC CARDS
+   10. METRIC CARDS
    ========================================================= */
 
 [data-testid="stMetric"] {
-    background-color: var(--white);
-
+    background: var(--white);
     border: 1px solid var(--border-color);
-
     border-top: 3px solid var(--primary-orange);
 
-    border-radius: 5px;
+    border-radius: 8px;
+    padding: 20px 21px;
 
-    padding: 18px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+}
 
-    box-shadow: 0 2px 6px rgba(7,20,38,0.04);
+[data-testid="stMetric"]:hover {
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-2px);
 }
 
 [data-testid="stMetricLabel"] {
     color: var(--secondary-text) !important;
-
     font-size: 13px !important;
-
     font-weight: 650 !important;
 }
 
 [data-testid="stMetricValue"] {
     color: var(--primary-navy) !important;
-
-    font-size: 30px !important;
-
-    font-weight: 750 !important;
+    font-size: 31px !important;
+    font-weight: 800 !important;
 }
 
 
@@ -438,21 +432,16 @@ h1, h2, h3, h4 {
 
 .ic-query-chip {
     display: inline-block;
+    background: var(--soft-orange);
 
-    background-color: #FFF7F5;
+    border: 1px solid #F3C7BD;
+    border-radius: 6px;
 
-    border: 1px solid #E8B1A4;
-
-    border-radius: 5px;
-
-    padding: 9px 13px;
-
+    padding: 10px 15px;
     margin: 15px 0;
 
     color: #6D4A43;
-
     font-size: 11px;
-
     letter-spacing: 0.5px;
 }
 
@@ -462,74 +451,112 @@ h1, h2, h3, h4 {
 
 
 /* =========================================================
-   12. DATAFRAME
+   12. DATA TABLES
    ========================================================= */
 
-[data-testid="stDataFrame"] {
-    background-color: var(--white);
-
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    background: var(--white);
     border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
 
-    border-radius: 5px;
+[data-testid="stDataFrame"] {
+    box-shadow: var(--card-shadow);
+}
 
+[data-testid="stDataFrame"] canvas {
+    border-radius: 7px;
+}
+
+
+/* =========================================================
+   13. CHART CONTAINERS
+   ========================================================= */
+
+[data-testid="stPlotlyChart"],
+[data-testid="stVegaLiteChart"],
+[data-testid="stArrowVegaLiteChart"],
+[data-testid="stPyplot"] {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: var(--card-shadow);
     overflow: hidden;
 }
 
 
 /* =========================================================
-   13. ALERTS
+   14. TABS
    ========================================================= */
 
-[data-testid="stAlert"] {
-    border-radius: 5px;
+.stTabs [data-baseweb="tab-list"] {
+    gap: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--secondary-text);
+    font-weight: 650;
+    padding: 12px 5px;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--primary-orange) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background: var(--primary-orange) !important;
 }
 
 
 /* =========================================================
-   14. EXPANDER
+   15. EXPANDERS
    ========================================================= */
 
 [data-testid="stExpander"] {
-    background-color: var(--white);
-
+    background: var(--white);
     border: 1px solid var(--border-color);
-
-    border-radius: 5px;
+    border-radius: 8px;
 }
 
 [data-testid="stExpander"] summary {
     color: var(--primary-navy);
-
     font-weight: 650;
 }
 
 
 /* =========================================================
-   15. SIDEBAR INFORMATION BOX
+   16. ALERTS
+   ========================================================= */
+
+[data-testid="stAlert"] {
+    border-radius: 7px;
+}
+
+
+/* =========================================================
+   17. SIDEBAR INFORMATION BOX
    ========================================================= */
 
 .ic-sidebar-note {
     display: flex;
-
     gap: 10px;
 
-    padding: 13px;
+    padding: 14px;
+    margin-top: 17px;
 
-    margin-top: 15px;
-
-    background-color: var(--secondary-navy);
-
+    background: var(--secondary-navy);
     border: 1px solid #34445A;
-
     border-left: 3px solid var(--primary-orange);
 
-    border-radius: 5px;
+    border-radius: 7px;
 
     color: var(--white);
-
     font-size: 12px;
-
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .ic-sidebar-note strong {
@@ -543,56 +570,235 @@ h1, h2, h3, h4 {
 .ic-sidebar-dot {
     width: 8px;
     height: 8px;
-
     min-width: 8px;
 
-    background-color: var(--primary-orange);
-
+    background: var(--primary-orange);
     border-radius: 50%;
-
     margin-top: 5px;
 }
 
 
 /* =========================================================
-   16. PROGRESS BAR
+   18. PROGRESS BAR
    ========================================================= */
 
 .stProgress > div > div > div > div {
-    background-color: var(--primary-orange) !important;
+    background: var(--primary-orange) !important;
 }
 
 
 /* =========================================================
-   17. FOOTER
+   19. DIVIDERS
+   ========================================================= */
+
+hr {
+    border-color: var(--border-color) !important;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+
+/* =========================================================
+   20. FOOTER
    ========================================================= */
 
 .ic-footer {
     text-align: center;
-
     color: var(--secondary-text);
 
     font-size: 11px;
+    letter-spacing: 0.2px;
 
-    padding-top: 20px;
-
-    margin-top: 35px;
+    padding: 22px 0 10px;
+    margin-top: 38px;
 
     border-top: 1px solid var(--border-color);
 }
 
 
 /* =========================================================
-   18. DIVIDERS
+   21. GENERAL SPACING AND CONTENT
    ========================================================= */
 
-hr {
-    border-color: var(--border-color) !important;
+[data-testid="stVerticalBlock"] {
+    gap: 1rem;
+}
+
+[data-testid="stMarkdownContainer"] p {
+    line-height: 1.65;
+}
+
+[data-testid="stHorizontalBlock"] {
+    gap: 1rem;
 }
 
 
 /* =========================================================
-   19. HIDE DEFAULT STREAMLIT FOOTER AND MENU
+   22. INSIGHTS PAGE
+   ========================================================= */
+
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    letter-spacing: -0.35px;
+}
+
+.stApp hr {
+    opacity: 0.8;
+}
+
+[data-testid="stPlotlyChart"],
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+
+.stApp li {
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+
+/* =========================================================
+   23. RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .block-container {
+        padding: 1.5rem 1.5rem 2rem !important;
+    }
+
+    .ic-brand {
+        padding: 18px 15px;
+        gap: 12px;
+    }
+
+    .ic-brand-left {
+        gap: 10px;
+    }
+
+    .ic-brand-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .ic-brand-name {
+        font-size: 19px;
+    }
+
+    .ic-brand-tag {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    .ic-product-name {
+        font-size: 13px;
+        gap: 7px;
+        white-space: normal;
+    }
+
+    .ic-hero {
+        padding: 28px;
+    }
+
+    .ic-hero h1 {
+        font-size: 29px;
+    }
+}
+
+
+/* =========================================================
+   TABLET AND MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .block-container {
+        padding: 1.2rem 1rem 2rem !important;
+    }
+
+    /* Stack header items vertically on smaller screens */
+
+    .ic-brand {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+
+        padding: 20px 15px;
+    }
+
+    .ic-brand-left {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ic-product-name {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        white-space: normal;
+        padding: 0;
+        border: none;
+        margin: 0;
+    }
+
+    .ic-hero {
+        padding: 23px;
+    }
+
+    .ic-hero h1 {
+        font-size: 25px;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 25px !important;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE SCREENS
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .ic-brand-logo {
+        width: 43px;
+        height: 43px;
+    }
+
+    .ic-brand-name {
+        font-size: 18px;
+    }
+
+    .ic-brand-tag {
+        font-size: 8px;
+    }
+
+    .ic-hero {
+        padding: 19px;
+    }
+
+    .ic-hero h1 {
+        font-size: 22px;
+    }
+
+    .ic-hero p {
+        font-size: 13px;
+    }
+
+    .ic-product-name {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   24. HIDE DEFAULT STREAMLIT ELEMENTS
    ========================================================= */
 
 footer {
@@ -603,72 +809,848 @@ footer {
     visibility: hidden;
 }
 
+:root {
+    --primary-navy: #071426;
+    --secondary-navy: #10213A;
 
-/* =========================================================
-   20. STREAMLIT HEADER AND CONTENT ALIGNMENT
-   ========================================================= */
+    --primary-orange: #F4512A;
+    --orange-hover: #DC421F;
 
-section.main {
-    overflow: visible !important;
+    --background: #F7F7F7;
+    --white: #FFFFFF;
+
+    --text-color: #182333;
+    --secondary-text: #687586;
+
+    --border-color: #E2E5E9;
+    --soft-orange: #FFF7F5;
+
+    --card-shadow: 0 2px 8px rgba(7,20,38,0.045);
+    --card-hover-shadow: 0 5px 16px rgba(7,20,38,0.08);
 }
 
-section.main .block-container {
-    overflow: visible !important;
+
+/* =========================================================
+   2. MAIN APPLICATION
+   ========================================================= */
+
+.stApp {
+    background: var(--background);
+    color: var(--text-color);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+[data-testid="stHeader"] {
+    background: var(--background);
+}
+
+.block-container {
+    max-width: 1500px;
+    padding: 2rem 3rem 3rem !important;
+    box-sizing: border-box;
 }
 
 
 /* =========================================================
-   21. RESPONSIVE DESIGN
+   3. SIDEBAR
    ========================================================= */
 
-@media (max-width: 768px) {
+section[data-testid="stSidebar"] {
+    background: var(--primary-navy);
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+section[data-testid="stSidebar"] > div {
+    padding: 2rem 1.2rem;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label {
+    color: var(--white);
+}
+
+section[data-testid="stSidebar"] [data-testid="stTextInput"] input {
+    background: var(--secondary-navy) !important;
+    color: var(--white) !important;
+    border: 1px solid #34445A !important;
+    border-radius: 7px !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] {
+    background: var(--secondary-navy);
+    border: 1px solid #34445A;
+    border-radius: 7px;
+    color: var(--white);
+}
+
+
+/* =========================================================
+   4. SIDEBAR BRANDING
+   ========================================================= */
+
+.ic-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+}
+
+.ic-brand-mark {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-orange);
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 800;
+    border-radius: 7px;
+}
+
+.ic-sidebar-brand-text strong {
+    display: block;
+    color: var(--white);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.ic-sidebar-brand-text small {
+    display: block;
+    color: #AAB6C5;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   5. MAIN HEADINGS
+   ========================================================= */
+
+h1, h2, h3, h4 {
+    color: var(--primary-navy) !important;
+    font-weight: 700;
+}
+
+.ic-section-heading {
+    color: var(--primary-navy);
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+    margin-top: 1.8rem;
+    margin-bottom: 0.6rem;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--secondary-text);
+}
+
+
+/* =========================================================
+   6. HEADER BRANDING
+   ========================================================= */
+
+/* Keep brand on the left and product name on the right.
+   Vertically centre both within the header. */
+
+.ic-brand {
+    width: 100%;
+    min-height: 100px;
+    padding: 18px 30px;
+    margin: 0 0 24px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    box-sizing: border-box;
+
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+
+    box-shadow: var(--card-shadow);
+}
+
+/* iCuerious logo and brand information - LEFT */
+
+.ic-brand-left {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    align-self: center;
+
+    gap: 17px;
+
+    width: auto;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.ic-brand-logo {
+    display: block;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.ic-brand-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+}
+
+.ic-brand-name {
+    color: var(--primary-navy);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.ic-brand-tag {
+    color: var(--secondary-text);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 2px;
+}
+
+/* Product name - RIGHT */
+
+.ic-product-name {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    align-self: center;
+
+    gap: 11px;
+
+    width: auto;
+    min-width: 0;
+
+    color: var(--primary-navy);
+    font-size: 16px;
+    font-weight: 750;
+
+    text-align: right;
+    white-space: nowrap;
+
+    padding-left: 18px;
+    border-left: 3px solid var(--primary-orange);
+}
+
+.ic-product-indicator {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    background: var(--primary-orange);
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   7. HERO SECTION
+   ========================================================= */
+
+.ic-hero {
+    width: 100%;
+    box-sizing: border-box;
+
+    background: var(--primary-navy);
+
+    border-left: 5px solid var(--primary-orange);
+    border-radius: 7px;
+
+    padding: 36px 40px;
+    margin-bottom: 38px;
+
+    box-shadow: 0 4px 12px rgba(7,20,38,0.08);
+}
+
+.ic-eyebrow {
+    color: var(--primary-orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 17px;
+}
+
+.ic-hero h1 {
+    color: var(--white) !important;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0 0 13px;
+}
+
+.ic-hero h1 em {
+    color: #F58A6F;
+    font-style: normal;
+}
+
+.ic-hero p {
+    color: #C4CEDA;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 950px;
+    margin: 0;
+}
+
+.ic-hero-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 23px;
+
+    color: #AAB6C5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ic-hero-line {
+    width: 25px;
+    height: 2px;
+    background: var(--primary-orange);
+}
+
+
+/* =========================================================
+   8. SEARCH SECTION
+   ========================================================= */
+
+.stTextInput input,
+.stTextArea textarea {
+    background: var(--white) !important;
+    color: var(--text-color) !important;
+
+    border: 1px solid #D5DAE0 !important;
+    border-radius: 7px !important;
+
+    min-height: 46px;
+    font-size: 14px;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--primary-orange) !important;
+    box-shadow: 0 0 0 2px rgba(244,81,42,0.12) !important;
+}
+
+.stTextInput label,
+.stTextArea label {
+    color: var(--primary-navy) !important;
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   9. BUTTONS
+   ========================================================= */
+
+.stButton button[kind="primary"],
+.stButton button[data-testid="stBaseButton-primary"] {
+    background: var(--primary-orange) !important;
+    color: var(--white) !important;
+
+    border: 1px solid var(--primary-orange) !important;
+    border-radius: 7px !important;
+
+    min-height: 45px;
+    font-weight: 700 !important;
+
+    transition: all 0.2s ease;
+}
+
+.stButton button[kind="primary"]:hover,
+.stButton button[data-testid="stBaseButton-primary"]:hover {
+    background: var(--orange-hover) !important;
+    border-color: var(--orange-hover) !important;
+    box-shadow: 0 3px 9px rgba(244,81,42,0.2);
+}
+
+.stDownloadButton button {
+    background: var(--white) !important;
+    color: var(--primary-navy) !important;
+
+    border: 1px solid var(--border-color) !important;
+    border-radius: 7px !important;
+
+    min-height: 43px;
+    font-weight: 650 !important;
+    transition: all 0.2s ease;
+}
+
+.stDownloadButton button:hover {
+    background: var(--soft-orange) !important;
+    color: var(--primary-orange) !important;
+    border-color: var(--primary-orange) !important;
+}
+
+
+/* =========================================================
+   10. METRIC CARDS
+   ========================================================= */
+
+[data-testid="stMetric"] {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--primary-orange);
+
+    border-radius: 8px;
+    padding: 20px 21px;
+
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-2px);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--secondary-text) !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--primary-navy) !important;
+    font-size: 31px !important;
+    font-weight: 800 !important;
+}
+
+
+/* =========================================================
+   11. SEARCH QUERY CHIP
+   ========================================================= */
+
+.ic-query-chip {
+    display: inline-block;
+    background: var(--soft-orange);
+
+    border: 1px solid #F3C7BD;
+    border-radius: 6px;
+
+    padding: 10px 15px;
+    margin: 15px 0;
+
+    color: #6D4A43;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.ic-query-chip strong {
+    color: var(--primary-orange);
+}
+
+
+/* =========================================================
+   12. DATA TABLES
+   ========================================================= */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+[data-testid="stDataFrame"] {
+    box-shadow: var(--card-shadow);
+}
+
+[data-testid="stDataFrame"] canvas {
+    border-radius: 7px;
+}
+
+
+/* =========================================================
+   13. CHART CONTAINERS
+   ========================================================= */
+
+[data-testid="stPlotlyChart"],
+[data-testid="stVegaLiteChart"],
+[data-testid="stArrowVegaLiteChart"],
+[data-testid="stPyplot"] {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   14. TABS
+   ========================================================= */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--secondary-text);
+    font-weight: 650;
+    padding: 12px 5px;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--primary-orange) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background: var(--primary-orange) !important;
+}
+
+
+/* =========================================================
+   15. EXPANDERS
+   ========================================================= */
+
+[data-testid="stExpander"] {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+[data-testid="stExpander"] summary {
+    color: var(--primary-navy);
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   16. ALERTS
+   ========================================================= */
+
+[data-testid="stAlert"] {
+    border-radius: 7px;
+}
+
+
+/* =========================================================
+   17. SIDEBAR INFORMATION BOX
+   ========================================================= */
+
+.ic-sidebar-note {
+    display: flex;
+    gap: 10px;
+
+    padding: 14px;
+    margin-top: 17px;
+
+    background: var(--secondary-navy);
+    border: 1px solid #34445A;
+    border-left: 3px solid var(--primary-orange);
+
+    border-radius: 7px;
+
+    color: var(--white);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ic-sidebar-note strong {
+    color: var(--white);
+}
+
+.ic-sidebar-note small {
+    color: #AAB6C5;
+}
+
+.ic-sidebar-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+
+    background: var(--primary-orange);
+    border-radius: 50%;
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   18. PROGRESS BAR
+   ========================================================= */
+
+.stProgress > div > div > div > div {
+    background: var(--primary-orange) !important;
+}
+
+
+/* =========================================================
+   19. DIVIDERS
+   ========================================================= */
+
+hr {
+    border-color: var(--border-color) !important;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+
+/* =========================================================
+   20. FOOTER
+   ========================================================= */
+
+.ic-footer {
+    text-align: center;
+    color: var(--secondary-text);
+
+    font-size: 11px;
+    letter-spacing: 0.2px;
+
+    padding: 22px 0 10px;
+    margin-top: 38px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* =========================================================
+   21. GENERAL SPACING AND CONTENT
+   ========================================================= */
+
+[data-testid="stVerticalBlock"] {
+    gap: 1rem;
+}
+
+[data-testid="stMarkdownContainer"] p {
+    line-height: 1.65;
+}
+
+[data-testid="stHorizontalBlock"] {
+    gap: 1rem;
+}
+
+
+/* =========================================================
+   22. INSIGHTS PAGE
+   ========================================================= */
+
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    letter-spacing: -0.35px;
+}
+
+.stApp hr {
+    opacity: 0.8;
+}
+
+[data-testid="stPlotlyChart"],
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+
+.stApp li {
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+
+/* =========================================================
+   23. RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 900px) {
+
     .block-container {
-        padding: 1.5rem 1rem 2rem !important;
+        padding: 1.5rem 1.5rem 2rem !important;
+    }
+
+    .ic-brand {
+        padding: 18px 15px;
+        gap: 12px;
+    }
+
+    .ic-brand-left {
+        gap: 10px;
+    }
+
+    .ic-brand-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .ic-brand-name {
+        font-size: 19px;
+    }
+
+    .ic-brand-tag {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    .ic-product-name {
+        font-size: 13px;
+        gap: 7px;
+        white-space: normal;
     }
 
     .ic-hero {
-        padding: 22px;
+        padding: 28px;
+    }
+
+    .ic-hero h1 {
+        font-size: 29px;
+    }
+}
+
+
+/* =========================================================
+   TABLET AND MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .block-container {
+        padding: 1.2rem 1rem 2rem !important;
+    }
+
+    /* Stack header items vertically on smaller screens */
+
+    .ic-brand {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+
+        padding: 20px 15px;
+    }
+
+    .ic-brand-left {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ic-product-name {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        white-space: normal;
+        padding: 0;
+        border: none;
+        margin: 0;
+    }
+
+    .ic-hero {
+        padding: 23px;
     }
 
     .ic-hero h1 {
         font-size: 25px;
     }
+
+    [data-testid="stMetricValue"] {
+        font-size: 25px !important;
+    }
 }
 
+
 /* =========================================================
-   22. SMALL MOBILE SCREENS
+   SMALL MOBILE SCREENS
    ========================================================= */
 
 @media (max-width: 480px) {
+
+    .ic-brand-logo {
+        width: 43px;
+        height: 43px;
+    }
+
     .ic-brand-name {
-        font-size: 17px;
+        font-size: 18px;
     }
 
     .ic-brand-tag {
         font-size: 8px;
     }
 
-    .ic-brand-logo {
-        width: 42px;
-        height: 42px;
-    }
-
     .ic-hero {
-        padding: 18px;
+        padding: 19px;
     }
 
     .ic-hero h1 {
-        font-size: 23px;
+        font-size: 22px;
     }
 
     .ic-hero p {
         font-size: 13px;
     }
+
+    .ic-product-name {
+        font-size: 13px;
+    }
 }
 
-/* Precisely centre all header content vertically */
 
-.ic-brand-left,
-.ic-product-name {
-    transform: translateY(8px);
+/* =========================================================
+   24. HIDE DEFAULT STREAMLIT ELEMENTS
+   ========================================================= */
+
+footer {
+    visibility: hidden;
+}
+
+#MainMenu {
+    visibility: hidden;
+}
+
+.stApp [data-testid="stMainBlockContainer"],
+.stApp .block-container,
+section.main > div.block-container {
+    padding-top: 6rem !important;
+}
+
+
+
+
+
+/* Sidebar info/alert box: navy card with readable text */
+section[data-testid="stSidebar"] [data-testid="stAlert"],
+section[data-testid="stSidebar"] [data-testid="stAlertContainer"],
+section[data-testid="stSidebar"] [data-testid="stAlert"] > div {
+    background: var(--secondary-navy) !important;
+    border: 1px solid #34445A !important;
+    border-left: 3px solid var(--primary-orange) !important;
+    border-radius: 7px !important;
+    color: var(--white) !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] p,
+section[data-testid="stSidebar"] [data-testid="stAlert"] div,
+section[data-testid="stSidebar"] [data-testid="stAlert"] span,
+section[data-testid="stSidebar"] [data-testid="stAlertContainer"] * {
+    color: #E6ECF3 !important;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Hide the default blue info icon if present */
+section[data-testid="stSidebar"] [data-testid="stAlert"] svg {
+    fill: var(--primary-orange) !important;
+    color: var(--primary-orange) !important;
 }

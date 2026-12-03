@@ -1005,6 +1005,12 @@ if search_button:
                         error["Error"]
                     )
 
+# Repository Insights
+render_insights(
+    repository_path=repository_path,
+    metadata_df=file_name,
+    extract_document_text=extract_document_text
+)
 
 # =========================================================
 # 17. FOOTER
@@ -1017,9 +1023,4 @@ st.html(
         Keyword-Based Retrieval
     </div>
     """
-)
-render_insights(
-    repository_path=repository_path,
-    metadata_df=file_name,
-    extract_document_text=extract_document_text
 )

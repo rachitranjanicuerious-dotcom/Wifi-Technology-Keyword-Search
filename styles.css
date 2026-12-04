@@ -470,6 +470,11 @@ h1, h2, h3, h4 {
     border-radius: 7px;
 }
 
+[data-testid="stTable"] th,
+[data-testid="stTable"] td {
+    text-align: left !important;
+}
+
 
 /* =========================================================
    13. CHART CONTAINERS

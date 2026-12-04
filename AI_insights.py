@@ -717,17 +717,26 @@ def create_fixed_insights(
 # 9. TABLE STYLING
 # ---------------------------------------------------------------------
 
-def style_insights_table(df):
+def style_insights_table(df, equal_columns=False):
     """
     Apply consistent formatting to every Insights table.
 
-    Uses Pandas Styler with Streamlit's st.table() rendering.
-    This ensures column headings are visibly bold.
+    equal_columns=True gives every column the same width, so a
+    two-column table has its separator exactly in the middle.
     """
 
     df = df.reset_index(drop=True)
 
-    return (
+    table_props = [
+        ("border-collapse", "collapse"),
+        ("width", "100%"),
+        ("border", "1px solid #D9DEE5"),
+    ]
+
+    if equal_columns:
+        table_props.append(("table-layout", "fixed"))
+
+    styler = (
         df.style
         .set_table_styles([
 
@@ -740,7 +749,7 @@ def style_insights_table(df):
                     ("background-color", "#F1F3F6"),
                     ("text-align", "left"),
                     ("border-bottom", "1px solid #D9DEE5"),
-                    ("padding", "10px")
+                    ("padding", "10px 14px")
                 ]
             },
 
@@ -750,7 +759,8 @@ def style_insights_table(df):
                 "props": [
                     ("font-weight", "700"),
                     ("color", "#071426"),
-                    ("background-color", "#F1F3F6")
+                    ("background-color", "#F1F3F6"),
+                    ("text-align", "left")
                 ]
             },
 
@@ -760,25 +770,97 @@ def style_insights_table(df):
                 "props": [
                     ("color", "#071426"),
                     ("background-color", "#FFFFFF"),
-                    ("padding", "9px"),
-                    ("border-bottom", "1px solid #E5E7EB")
+                    ("padding", "9px 14px"),
+                    ("border-bottom", "1px solid #E5E7EB"),
+                    ("text-align", "left"),
+                    ("word-wrap", "break-word")
                 ]
             },
 
-            # Table borders
+            # Vertical column separator (not after the last column)
+            {
+                "selector": "th:not(:last-child), td:not(:last-child)",
+                "props": [("border-right", "1px solid #E5E7EB")]
+            },
+
+            # Table borders / layout
             {
                 "selector": "table",
-                "props": [
-                    ("border-collapse", "collapse"),
-                    ("width", "100%"),
-                    ("border", "1px solid #D9DEE5")
-                ]
+                "props": table_props
             }
-
         ])
+        # Cell-level style: overrides Streamlit's default
+        # right-alignment of numeric columns.
+        .set_properties(**{"text-align": "left"})
         .hide(axis="index")
     )
 
+    return styler
+
+def render_html_table(df, equal_columns=False):
+    """
+    Render a DataFrame as a custom HTML table.
+    All cells are left-aligned; equal_columns gives a 50/50 split
+    for two-column tables, so the separator sits in the middle.
+    """
+
+    df = df.reset_index(drop=True)
+
+    border = "1px solid #E5E7EB"
+
+    th_style = (
+        "text-align:left;font-weight:700;color:#071426;"
+        "background:#F1F3F6;padding:10px 14px;"
+        "border-bottom:1px solid #D9DEE5;"
+    )
+
+    td_style = (
+        "text-align:left;color:#071426;background:#FFFFFF;"
+        "padding:9px 14px;border-bottom:" + border + ";"
+        "word-wrap:break-word;"
+    )
+
+    columns = list(df.columns)
+    last = len(columns) - 1
+
+    layout = "fixed" if equal_columns else "auto"
+
+    header_cells = ""
+
+    for i, column in enumerate(columns):
+
+        separator = f"border-right:{border};" if i < last else ""
+
+        header_cells += (
+            f'<th style="{th_style}{separator}">'
+            f'{html.escape(str(column))}</th>'
+        )
+
+    body_rows = ""
+
+    for _, row in df.iterrows():
+
+        cells = ""
+
+        for i, value in enumerate(row):
+
+            separator = f"border-right:{border};" if i < last else ""
+
+            cells += (
+                f'<td style="{td_style}{separator}">'
+                f'{html.escape(safe_text(value))}</td>'
+            )
+
+        body_rows += f"<tr>{cells}</tr>"
+
+    return (
+        f'<table style="width:100%;border-collapse:collapse;'
+        f'table-layout:{layout};border:1px solid #D9DEE5;'
+        f'font-size:14px;">'
+        f"<thead><tr>{header_cells}</tr></thead>"
+        f"<tbody>{body_rows}</tbody>"
+        f"</table>"
+    )
 
 # ---------------------------------------------------------------------
 # 10. KEY INSIGHT CARD
@@ -1063,21 +1145,20 @@ def render_insights(
             ].head(10)
 
             if not generation_features.empty:
-
-                with st.container(border=True):
+                 with st.container(border=True):
 
                     st.markdown(
                         f"**{generation_name}**"
                     )
 
-                    # Static table with bold column headings.
-                    st.table(
-                        style_insights_table(
+                    st.html(
+                        render_html_table(
                             generation_features[
                                 ["Feature", "Mentions"]
-                            ]
+                            ],
+                            equal_columns=True
                         )
-                    )
+                    )   
 
     st.divider()
 
